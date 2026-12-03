@@ -1,0 +1,23 @@
+{
+  "field_id": "osm-1499317763",
+  "field_slug": "osm-1499317763",
+  "grower_slug": "il-grower",
+  "farm_slug": "illinois-farm",
+  "state": "IL",
+  "area_acres": 259.5,
+  "year": 2023,
+  "crop_name": "Corn",
+  "crop_pct": 76.42,
+  "crop_source": "cdl",
+  "season_start": "2023-04-01",
+  "season_end": "2023-09-30",
+  "weather_days": 183,
+  "weather_expected_days": 183,
+  "ndvi_scenes_raw": 12,
+  "ndvi_scenes_kept": 9,
+  "ndvi_sentinel_kept": 6,
+  "ndvi_landsat_kept": 3,
+  "gdd_uncapped": 1828.0,
+  "gdd_capped": 1773.2,
+  "precip_mm": 417.4
+}

@@ -161,6 +161,56 @@ still feeds the compact soil panel of the full-season field report; the standalo
 per-field soil figure is the USDA **texture triangle** above — sand/silt/clay lives in
 the triangle, not in bar charts of unrelated numbers side by side.
 
+### Five-season field dashboard — `osm-1499317763`
+
+The [`eda-field-dashboard`](my-farm-advisor/eda/eda-field-dashboard/GUIDE.md)
+workflow builds a seasonal story for one field across several years. The
+example covers Illinois field `osm-1499317763` (259.5 ac) for 2021–2025, with a
+four-panel PNG/PDF per season and a multi-year HTML index.
+
+**Inputs.** Four small, committed files per field-year — `field_year.json`,
+`cdl_<year>_<field>.csv`, `ndvi_seasonal_<year>.csv`,
+`weather_seasonal_<year>.csv` — under
+`my-farm-advisor/eda/eda-field-dashboard/examples/assignment-3/inputs/osm-1499317763/<year>/`.
+These are curated fixtures derived from the original runtime sources (field
+boundary, per-scene NDVI rasters and the full daily weather table), which stay
+under `$DATA_PIPELINE_DATA_ROOT/data-pipeline/` and are not committed. Crop is
+USDA CDL; NDVI is a per-scene zonal mean inside the boundary.
+
+**Weather metrics.** Apr 1 – Sep 30, GDD base 10 °C,
+`max((Tmax+Tmin)/2 − 10, 0)` (uncapped primary, plus a `min(Tmax, 30)` capped
+column). Events: heat `Tmax ≥ 30 °C` for ≥ 3 days (extreme `≥ 35 °C`), cool
+`Tmin ≤ 10/4 °C`, frost `≤ 0 °C`, heavy rain `≥ 25/50 mm`, and ETCCDI dry
+spells (`< 1 mm` for ≥ 14 days). NDVI green-up/senescence are
+amplitude-relative, not fixed thresholds.
+
+**Images.** The figures live in the skills repository, **outside**
+`data-pipeline`:
+
+- `my-farm-advisor/eda/eda-field-dashboard/examples/assignment-3/output/figures/` — five `*_four_panel.png` (200 dpi) and matching `.pdf`
+- `.../output/dashboard.html` — multi-year index
+
+![2025 four-panel field dashboard](my-farm-advisor/eda/eda-field-dashboard/examples/assignment-3/output/figures/osm-1499317763_2025_four_panel.png)
+
+**Rerun** from `my-farm-advisor/eda/eda-field-dashboard/`:
+
+```bash
+export DATA_PIPELINE_DATA_ROOT=/path/to/my-farm-advisor-runtime
+"$DATA_PIPELINE_DATA_ROOT/data-pipeline/.venv/bin/python" scripts/build_inputs.py \
+  --field osm-1499317763 --years 2021 2022 2023 2024 2025
+python3 scripts/detect_events.py --field osm-1499317763
+"$DATA_PIPELINE_DATA_ROOT/data-pipeline/.venv/bin/python" scripts/render_year_panels.py \
+  --field osm-1499317763
+python3 scripts/render_dashboard.py --field osm-1499317763
+```
+
+**Limitations.** NASA POWER is a ~0.5° grid cell, not an on-farm station; CDL is
+a 30 m modelled label (74–76 % purity in 2021–2024, 91.6 % in 2025); Sentinel-2
+and Landsat differ by up to 0.24 NDVI on near-coincident 2025 scenes, so the
+figure never joins them with one smooth line; late-season gaps reach 48 days.
+Full report and event tables:
+[`examples/assignment-3/README.md`](my-farm-advisor/eda/eda-field-dashboard/examples/assignment-3/README.md).
+
 ### Per-year crop classification anywhere — keyless satellite imagery
 
 Rendered by [`render_worldcereal.py`](my-farm-advisor/data-pipeline/src/scripts/render_worldcereal.py) and [`render_worldcereal_cdl.py`](my-farm-advisor/data-pipeline/src/scripts/render_worldcereal_cdl.py)

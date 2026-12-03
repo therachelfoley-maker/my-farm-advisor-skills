@@ -1,0 +1,4 @@
+field_id,year,crop_code,crop_name,pixel_count,pct,crop_source
+osm-1499317763,2021,1,Corn,871,74.7,cdl
+osm-1499317763,2021,5,Soybeans,271,23.24,cdl
+osm-1499317763,2021,176,Grass/Pasture,11,0.94,cdl

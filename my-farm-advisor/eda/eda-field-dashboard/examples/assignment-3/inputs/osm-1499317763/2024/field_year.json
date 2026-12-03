@@ -1,0 +1,23 @@
+{
+  "field_id": "osm-1499317763",
+  "field_slug": "osm-1499317763",
+  "grower_slug": "il-grower",
+  "farm_slug": "illinois-farm",
+  "state": "IL",
+  "area_acres": 259.5,
+  "year": 2024,
+  "crop_name": "Soybeans",
+  "crop_pct": 75.73,
+  "crop_source": "cdl",
+  "season_start": "2024-04-01",
+  "season_end": "2024-09-30",
+  "weather_days": 183,
+  "weather_expected_days": 183,
+  "ndvi_scenes_raw": 11,
+  "ndvi_scenes_kept": 9,
+  "ndvi_sentinel_kept": 5,
+  "ndvi_landsat_kept": 4,
+  "gdd_uncapped": 1916.3,
+  "gdd_capped": 1868.7,
+  "precip_mm": 631.7
+}

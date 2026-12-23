@@ -7,7 +7,7 @@ Final-project deliverable · build snapshot 2026-12-23 · app release `2026.12.2
 - **Standalone offline file (generated locally):** `final-project-output/ia-grower/dashboard.html`
 - **Skill source / run instructions:** [`my-farm-advisor/eda/eda-grower-dashboard/README.md`](my-farm-advisor/eda/eda-grower-dashboard/README.md)
 - **AI usage disclosure:** [`AI_USAGE.md`](AI_USAGE.md)
-- **Pull request:** see the GitHub PR for branch `final-project` in `therachelfoley-maker/my-farm-advisor-skills` *(link added on PR creation)*
+- **Pull request:** <https://github.com/therachelfoley-maker/my-farm-advisor-skills/pull/3>
 
 ## Project overview
 

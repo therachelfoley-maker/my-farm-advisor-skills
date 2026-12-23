@@ -11,6 +11,10 @@ out/
 coverage/
 *.log
 
+# Local final-project runtime data and generated dashboard deliverables
+/local-runtime/
+/final-project-output/
+
 # Runtime geodata payloads
 countries.geojson
 states_usa.geojson

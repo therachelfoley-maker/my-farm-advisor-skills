@@ -643,6 +643,8 @@ my-farm-advisor-skills/
 | Add/refresh an example figure | The example's own README | Render, inspect, commit to `examples/**/output/` |
 | Change catalog structure | Root [`AGENTS.md`](AGENTS.md) | `bash -n scripts/validate.sh && ./scripts/validate.sh` |
 | Update docs with a feature change | [`CONTRIBUTING.md`](CONTRIBUTING.md) (doc-sync rule) | `./scripts/validate.sh` |
+| See how AI tools were used | [`AI_USAGE.md`](AI_USAGE.md) | — |
+| Read the final-project dashboard submission info | [`SUPPLEMENTARY_DASHBOARD_INFO.md`](SUPPLEMENTARY_DASHBOARD_INFO.md) | — |
 
 Keep edits focused, keep operational data in the runtime root, and route
 through the nearest `INDEX.md` before opening detailed workflow docs.

@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "scope": {
+    "grower": "ia-grower",
+    "farm": "iowa-farm",
+    "state": "IA",
+    "county": "Kossuth"
+  },
+  "description": "Approved field diagnostics targets and climate references for the Iowa grower dashboard.",
+  "notes": [
+    "Targets are descriptive thresholds or climate references, not yield goals or management prescriptions.",
+    "Weather targets are 1991-2020 climate normals from the same NASA POWER grid cells as the dashboard weather series; they are climate references, not management targets.",
+    "Terrain slope is not a field diagnostic and has no numeric row-crop target; slope remains available in the terrain map and technical records only."
+  ],
+  "targets": {
+    "surface_organic_matter_pct": {
+      "target_type": "interpretation_threshold",
+      "operator": ">=",
+      "unit": "%",
+      "target_value": 4.6,
+      "display": "≥ 4.6%",
+      "label": "ISU soil-test organic matter class “High”",
+      "source": {
+        "name": "Iowa State University Extension soil-test interpretation classes",
+        "url": "https://www.extension.iastate.edu/jasper/files/documents/Example%20of%20soil%20report.pdf",
+        "secondary_url": "https://www.extension.iastate.edu/madison/files/documents/Madison%20County%20Instructions%20for%20taking%20a%20lawn%20and%20garden%20soil%20sample_updated.pdf",
+        "detail": "ISU Extension lists organic matter classes as Low 0-3%, Medium 3.1-4.5%, High 4.6-19%, and Organic soil 19.1% or greater."
+      },
+      "caveat": "Interpretation class for lab soil-test organic matter, not a yield-optimum target; dashboard values are SSURGO surface-horizon estimates, not field soil tests."
+    },
+    "surface_ph_water": {
+      "target_type": "sufficiency_threshold",
+      "operator": ">=",
+      "unit": "pH units (1:1 water)",
+      "target_value": 6.0,
+      "display": "≥ 6.0",
+      "label": "ISU PM 1688 pH 6.0 sufficiency for high-pH subsoil",
+      "source": {
+        "name": "Iowa State University Extension PM 1688, A General Guide for Crop Nutrient and Limestone Recommendations in Iowa",
+        "url": "https://www.iowadnr.gov/media/6192/download?inline",
+        "detail": "PM 1688 says pH 6.5 is sufficient for corn and soybean in areas with low-pH subsoil, but pH 6.0 is sufficient in areas with high-pH (calcareous) subsoil. Kossuth County is in the Clarion-Nicollet-Webster soil association, which PM 1688 lists among high-pH-subsoil associations."
+      },
+      "caveat": "Threshold for lime decisions where subsoil is high-pH/calcareous, not a field soil test; do not make lime recommendations from SSURGO pH."
+    },
+    "weather_precip_mm": {
+      "target_type": "climate_normal",
+      "operator": "reference",
+      "unit": "mm",
+      "label": "1991-2020 NASA POWER 30-year normal (same grid cell)",
+      "reference_period": "1991-2020",
+      "by_weather_series": {
+        "A": {
+          "target_value": 606.3,
+          "display": "606.3 mm"
+        },
+        "B": {
+          "target_value": 616.1,
+          "display": "616.1 mm"
+        }
+      },
+      "source": {
+        "name": "NASA POWER daily point data (PRECTOTCORR, April 1-September 30), 1991-2020 mean",
+        "url": "https://power.larc.nasa.gov/api/temporal/daily/point",
+        "detail": "Series A grid cell (~43.3 N, -94.1 W): mean April-September precipitation 606.3 mm over 30 years. Series B grid cell (~43.245 N, -94.163 W): 616.1 mm. NOAA NCEI 1991-2020 monthly normals for Algona 3 W / USC00130133 give 641.1 mm as an independent cross-check."
+      },
+      "caveat": "Climate normal, not a management target; same source and grid cell as the dashboard weather series reduce source mismatch. NOAA station normal differs (641.1 mm)."
+    },
+    "weather_gdd_base10": {
+      "target_type": "climate_normal",
+      "operator": "reference",
+      "unit": "degree-days Celsius",
+      "label": "1991-2020 NASA POWER 30-year normal (same grid cell)",
+      "reference_period": "1991-2020",
+      "by_weather_series": {
+        "A": {
+          "target_value": 1491.3,
+          "display": "1,491.3"
+        },
+        "B": {
+          "target_value": 1546.8,
+          "display": "1,546.8"
+        }
+      },
+      "source": {
+        "name": "NASA POWER daily point data (T2M_MAX, T2M_MIN, April 1-September 30), 1991-2020 mean with the dashboard GDD formula",
+        "url": "https://power.larc.nasa.gov/api/temporal/daily/point",
+        "detail": "GDD = sum(max((Tmax + Tmin)/2 - 10, 0)) in degree-days Celsius, uncapped. Series A grid cell (~43.3 N, -94.1 W): 30-year mean 1,491.3. Series B grid cell (~43.245 N, -94.163 W): 1,546.8. NOAA NCEI 1991-2020 daily normals for Algona 3 W give about 1,398 degree-days as an independent cross-check."
+      },
+      "caveat": "Climate normal, not a management target; uses the same NASA POWER source, grid cells and GDD formula as the dashboard. NOAA station normal differs (~1,398 degree-days)."
+    }
+  }
+}
